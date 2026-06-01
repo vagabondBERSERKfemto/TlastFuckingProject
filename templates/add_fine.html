@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">FineControl</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/check">Check</a>
+        <a href="/camera">Camera</a>
+        <a href="/add">Add Car</a>
+        <a href="/add_fine">Add Fine</a>
+        <a href="/list">Database</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1 class="red">Add Fine</h1>
+
+    <div class="card">
+        <form method="POST">
+            <input name="plate" placeholder="Plate number" required>
+            <input name="description" placeholder="Fine description / Нарушение" required>
+            <input name="amount" type="number" step="0.01" placeholder="Amount / Сумма" required>
+            <input name="violation_datetime" type="datetime-local" required>
+            <button>Add Fine</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

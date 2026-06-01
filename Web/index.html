@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор почтовой посылки</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <h1>Генератор посылки — Введите данные</h1>
+        </header>
+
+        <div class="card">
+            <form id="pkgForm">
+                <div>
+                    <label for="sender_name">Отправитель — имя *</label>
+                    <input id="sender_name" name="sender_name" required>
+                </div>
+                <div>
+                    <label for="sender_address">Отправитель — адрес *</label>
+                    <input id="sender_address" name="sender_address" required>
+                </div>
+
+                <div>
+                    <label for="recipient_name">Получатель — имя *</label>
+                    <input id="recipient_name" name="recipient_name" required>
+                </div>
+                <div>
+                    <label for="recipient_address">Получатель — адрес *</label>
+                    <input id="recipient_address" name="recipient_address" required>
+                </div>
+
+                <div>
+                    <label for="product_name">Товар / содержание *</label>
+                    <input id="product_name" name="product_name" required>
+                </div>
+                <div>
+                    <label for="weight">Вес (кг) *</label>
+                    <input id="weight" name="weight" type="number" min="0" step="0.01" required>
+                </div>
+
+                <div class="full">
+                    <label for="notes">Примечание (необязательно)</label>
+                    <textarea id="notes" name="notes"></textarea>
+                </div>
+
+                <div class="full actions">
+                    <button type="button" id="checkBtn">Проверить и продолжить</button>
+                </div>
+                <div class="full">
+                    <div id="errorMsg" class="error"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

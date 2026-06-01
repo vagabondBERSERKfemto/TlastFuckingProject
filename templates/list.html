@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">FineControl</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/check">Check</a>
+        <a href="/camera">Camera</a>
+        <a href="/add">Add Car</a>
+        <a href="/list">Database</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Cars Database</h1>
+
+    <div class="card">
+        <table>
+            <tr>
+                <th>Plate</th>
+                <th>Car</th>
+                <th>Info</th>
+                <th>Fines</th>
+                <th>Action</th>
+            </tr>
+
+            {% for car in cars %}
+            <tr>
+                <td><b>{{ car.plate }}</b></td>
+
+                <td>
+                    {{ car.brand }} {{ car.model }}
+                </td>
+
+                <td>
+                    Color: {{ car.color }} <br>
+                    Engine: {{ car.engine }}
+                </td>
+
+                <td>
+                    {% if car.fines_count > 0 %}
+                        <span class="denied">Fines: {{ car.fines_count }}</span><br>
+                        Total: {{ car.total_fines_amount }}
+
+                        {% for fine in car.fines %}
+                        <div class="fine-mini">
+                            <b>{{ fine.description }}</b><br>
+                            Amount: {{ fine.amount }}<br>
+                            Date/Time: {{ fine.violation_datetime }}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <span class="allowed">No fines</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="/delete_car/{{ car.plate }}">
+                        <button>Delete</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

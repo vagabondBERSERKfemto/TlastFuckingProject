@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">FineControl</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/check">Check</a>
+        <a href="/camera">Camera</a>
+        <a href="/add">Add Car</a>
+        <a href="/list">Database</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1 class="red">Manual Check</h1>
+
+    <div class="card">
+        <form method="POST">
+            <input name="plate" placeholder="Enter plate number" required>
+            <button>Check</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <form method="POST" action="/check_image" enctype="multipart/form-data">
+            <input type="file" name="image" required>
+            <button>Check From Image</button>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="card">
+        {% if result.status == "NOT FOUND" %}
+            <h2 class="notfound">Car not found</h2>
+            <p>Plate: {{ result.plate }}</p>
+        {% elif result.status == "NO IMAGE" %}
+            <h2 class="notfound">No image selected</h2>
+        {% else %}
+            <h2>{{ result.plate }}</h2>
+            <p><b>Brand:</b> {{ result.brand }}</p>
+            <p><b>Model:</b> {{ result.model }}</p>
+            <p><b>Color:</b> {{ result.color }}</p>
+            <p><b>Engine:</b> {{ result.engine }}</p>
+
+            {% if result.has_fines %}
+                <h2 class="denied">Fines found: {{ result.fines_count }}</h2>
+                <h3>Total: {{ result.total_fines_amount }}</h3>
+
+                {% for fine in result.fines %}
+                <div class="fine-box">
+                    <p><b>Violation:</b> {{ fine.description }}</p>
+                    <p><b>Amount:</b> {{ fine.amount }}</p>
+                    <p><b>Date/Time:</b> {{ fine.violation_datetime }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <h2 class="allowed">No fines</h2>
+            {% endif %}
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

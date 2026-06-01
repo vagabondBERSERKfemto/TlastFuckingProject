@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Результаты генерации</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Результаты генерации</h1>
+    </header>
+
+    <div class="card">
+      <div class="panel">
+        <div class="toolbar"><strong>HTML-результат</strong></div>
+        <pre id="htmlPreview"></pre>
+        <button id="downloadHtmlBtn">Скачать HTML</button>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar"><strong>XML-результат</strong></div>
+        <pre id="xmlPreview"></pre>
+        <button id="downloadXmlBtn">Скачать XML</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="result.js"></script>
+</body>
+</html>

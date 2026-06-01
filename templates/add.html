@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">FineControl</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/check">Check</a>
+        <a href="/camera">Camera</a>
+        <a href="/add">Add Car</a>
+        <a href="/list">Database</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Add Car + Fines</h1>
+
+    <div class="card">
+        <form method="POST">
+
+            <h2>Car Information</h2>
+
+            <input name="plate" placeholder="Plate number" required>
+            <input name="brand" placeholder="Brand / Марка" required>
+            <input name="model" placeholder="Model / Модель" required>
+            <input name="color" placeholder="Color / Цвет" required>
+            <input name="engine" placeholder="Engine volume / Объём" required>
+
+            <h2 style="margin-top:30px;">Fines</h2>
+
+            <div id="finesBox">
+                <div class="fine-box">
+                    <input name="fine_description" placeholder="Нарушение / Адрес">
+                    <input name="fine_amount" type="number" step="0.01" placeholder="Amount / Сумма">
+                    <input name="fine_datetime" type="datetime-local">
+                </div>
+            </div>
+
+            <button type="button" onclick="addFine()">+ Add Another Fine</button>
+            <br>
+            <button type="submit">Save Car</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function addFine() {
+    const box = document.getElementById("finesBox");
+
+    const div = document.createElement("div");
+    div.className = "fine-box";
+
+    div.innerHTML = `
+        <input name="fine_description" placeholder="Fine description / Нарушение">
+        <input name="fine_amount" type="number" step="0.01" placeholder="Amount / Сумма">
+        <input name="fine_datetime" type="datetime-local">
+    `;
+
+    box.appendChild(div);
+}
+</script>
+
+</body>
+</html>

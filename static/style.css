@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #102033;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 20px 50px;
+    border-bottom: 2px solid #e8eef5;
+    box-shadow: 0 4px 20px rgba(0, 61, 110, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo,
+.logo-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #005f99;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.gerb {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.logo-sub {
+    font-size: 13px;
+    color: #d6a400;
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-links a {
+    color: #005f99;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 14px;
+    background: #eef6ff;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: #ffc400;
+    color: #003a6e;
+}
+
+/* MAIN */
+.container {
+    padding: 45px 70px;
+}
+
+.hero {
+    min-height: 80vh;
+    padding: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-left {
+    max-width: 700px;
+}
+
+.title {
+    font-size: 58px;
+    line-height: 1.1;
+    color: #003a6e;
+    margin-bottom: 25px;
+}
+
+.gold {
+    color: #d6a400;
+}
+
+.hero-text {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #44576b;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.big-gerb {
+    width: 390px;
+    max-width: 100%;
+    filter: drop-shadow(0 0 25px rgba(255, 196, 0, 0.35));
+}
+
+/* CARD */
+.card {
+    background: white;
+    border: 1px solid #e1e9f2;
+    border-radius: 22px;
+    padding: 28px;
+    margin-top: 25px;
+    box-shadow: 0 10px 35px rgba(0, 61, 110, 0.08);
+}
+
+.card h2,
+.card h3 {
+    color: #003a6e;
+    margin-bottom: 15px;
+}
+
+/* FORM */
+input,
+select {
+    width: 100%;
+    padding: 15px;
+    margin-top: 13px;
+    border: 1px solid #dce6f1;
+    border-radius: 14px;
+    outline: none;
+    font-size: 15px;
+    background: #f9fbff;
+    color: #102033;
+}
+
+input:focus,
+select:focus {
+    border-color: #ffc400;
+}
+
+/* BUTTONS */
+button,
+.btn {
+    margin-top: 15px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 18px;
+    background: #ffc400;
+    color: #003a6e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover,
+.btn:hover {
+    background: #ffb703;
+    transform: translateY(-2px);
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 16px;
+    border-bottom: 1px solid #e6edf5;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: #d6a400;
+    font-size: 15px;
+}
+
+tr:hover {
+    background: #f7fbff;
+}
+
+/* STATUS */
+.allowed {
+    color: #009b5a;
+    font-weight: bold;
+}
+
+.denied {
+    color: #d00000;
+    font-weight: bold;
+}
+
+.notfound {
+    color: #6c757d;
+    font-weight: bold;
+}
+
+/* FINES */
+.fine-box {
+    background: #fff8dc;
+    border-left: 5px solid #ffc400;
+    padding: 15px;
+    border-radius: 14px;
+    margin-top: 12px;
+    color: #102033;
+}
+
+.fine-box p {
+    margin-bottom: 7px;
+}
+
+.fine-mini {
+    background: #fff8dc;
+    border-left: 4px solid #ffc400;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* CAMERA */
+video {
+    width: 100%;
+    max-width: 740px;
+    border-radius: 22px;
+    border: 3px solid #ffc400;
+    background: black;
+}
+
+/* MOBILE */
+@media (max-width: 1000px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .title {
+        font-size: 42px;
+    }
+
+    .container {
+        padding: 25px;
+    }
+}

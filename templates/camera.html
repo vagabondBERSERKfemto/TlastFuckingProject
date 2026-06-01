@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">FineControl</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/check">Check</a>
+        <a href="/camera">Camera</a>
+        <a href="/add">Add Car</a>
+        <a href="/list">Database</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1 class="red">Realtime Camera Check</h1>
+
+    <div class="card">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+        <br>
+        <button onclick="startCamera()">Start Camera</button>
+        <button onclick="stopCamera()">Stop Camera</button>
+    </div>
+
+    <div class="card" id="resultBox">
+        <h2 id="plateText">WAITING...</h2>
+        <p id="carText"></p>
+        <h2 id="fineText" class="notfound">NO DATA</h2>
+        <div id="finesList"></div>
+    </div>
+</div>
+
+<script>
+let video = document.getElementById("video");
+let canvas = document.getElementById("canvas");
+let stream = null;
+let timer = null;
+let lastPlate = "";
+
+function beepDanger() {
+    let audio = new AudioContext();
+    let osc = audio.createOscillator();
+    let gain = audio.createGain();
+
+    osc.type = "sawtooth";
+    osc.frequency.value = 220;
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.6);
+    osc.stop(audio.currentTime + 0.6);
+}
+
+function beepOk() {
+    let audio = new AudioContext();
+    let osc = audio.createOscillator();
+    let gain = audio.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = 880;
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.3);
+    osc.stop(audio.currentTime + 0.3);
+}
+
+async function startCamera() {
+    stream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: false
+    });
+
+    video.srcObject = stream;
+    timer = setInterval(scanFrame, 5000);
+}
+
+function stopCamera() {
+    if (timer) clearInterval(timer);
+    if (stream) stream.getTracks().forEach(track => track.stop());
+
+    document.getElementById("plateText").innerText = "STOPPED";
+    document.getElementById("carText").innerText = "";
+    document.getElementById("fineText").innerText = "NO DATA";
+    document.getElementById("finesList").innerHTML = "";
+}
+
+async function scanFrame() {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    let ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    let image = canvas.toDataURL("image/jpeg");
+
+    let res = await fetch("/scan_frame", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ image: image })
+    });
+
+    let data = await res.json();
+
+    let plateText = document.getElementById("plateText");
+    let carText = document.getElementById("carText");
+    let fineText = document.getElementById("fineText");
+    let finesList = document.getElementById("finesList");
+
+    finesList.innerHTML = "";
+
+    if (data.status === "NOT FOUND") {
+        plateText.innerText = "Plate: " + (data.plate || "UNKNOWN");
+        carText.innerText = "";
+        fineText.innerText = "CAR NOT FOUND";
+        fineText.className = "notfound";
+        return;
+    }
+
+    if (data.status !== "FOUND") {
+        plateText.innerText = "NOT DETECTED";
+        carText.innerText = "";
+        fineText.innerText = data.status || "NO DATA";
+        fineText.className = "notfound";
+        return;
+    }
+
+    plateText.innerText = "Plate: " + data.plate;
+    carText.innerText = data.brand + " " + data.model + " | " + data.color + " | " + data.engine;
+
+    if (data.has_fines) {
+        fineText.innerText = "FINES: " + data.fines_count + " | TOTAL: " + data.total_fines_amount;
+        fineText.className = "denied";
+
+        data.fines.forEach(fine => {
+            finesList.innerHTML += `
+                <div class="fine-box">
+                    <p><b>Violation:</b> ${fine.description}</p>
+                    <p><b>Amount:</b> ${fine.amount}</p>
+                    <p><b>Date/Time:</b> ${fine.violation_datetime}</p>
+                </div>
+            `;
+        });
+
+        if (lastPlate !== data.plate) beepDanger();
+
+    } else {
+        fineText.innerText = "NO FINES";
+        fineText.className = "allowed";
+
+        if (lastPlate !== data.plate) beepOk();
+    }
+
+    lastPlate = data.plate;
+}
+</script>
+
+</body>
+</html>
